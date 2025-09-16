@@ -1,0 +1,59 @@
+<nav class="bg-white shadow-md fixed top-0 w-full z-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-center h-16">
+
+      <!-- Logo -->
+      <div class="flex items-center">
+        <span class="text-2xl font-bold text-blue-600">Leang Saler</span>
+      </div>
+
+      <!-- Centered Menu -->
+      <div class="hidden md:flex flex-1 justify-center space-x-8">
+        <a routerLink="/" class="text-gray-600 hover:text-blue-600 font-medium">Home</a>
+        <a routerLink="/about" class="text-gray-600 hover:text-blue-600 font-medium">About</a>
+        <a routerLink="/contact" class="text-gray-600 hover:text-blue-600 font-medium">Contact</a>
+      </div>
+
+      <!-- Right Side Buttons -->
+      <div class="hidden md:flex items-center space-x-4">
+        <!-- Search Button -->
+        <input type="text" class="border-2 border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-600" placeholder="Search">
+        <!-- Cart Button -->
+        <a routerLink="/cart">
+          <button class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 flex items-center space-x-2">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+              stroke-width="1.5" stroke="currentColor" class="w-6 h-6 text-white">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M2.25 3h1.386a.75.75 0 01.707.517L5.91 7.5h12.18a.75.75 0 01.728.939l-1.5 6A.75.75 0 0116.594 15H7.406a.75.75 0 01-.728-.561L4.5 4.5H2.25m16.5 13.5a1.125 1.125 0 11-2.25 0 1.125 1.125 0 012.25 0zm-10.5 0a1.125 1.125 0 11-2.25 0 1.125 1.125 0 012.25 0z" />
+            </svg>
+            <span>CART (<span class="text-red-300 font-bold">{{cardList.length}}</span>)</span>
+          </button>
+        </a>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <div class="md:hidden flex items-center space-x-2">
+        <button routerLink="/cart" class="bg-blue-600 text-white px-3 py-2 rounded hover:bg-blue-700">
+          <!-- Cart Icon -->
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+            stroke-width="1.5" stroke="currentColor" class="w-6 h-6 text-white">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M2.25 3h1.386a.75.75 0 01.707.517L5.91 7.5h12.18a.75.75 0 01.728.939l-1.5 6A.75.75 0 0116.594 15H7.406a.75.75 0 01-.728-.561L4.5 4.5H2.25m16.5 13.5a1.125 1.125 0 11-2.25 0 1.125 1.125 0 012.25 0zm-10.5 0a1.125 1.125 0 11-2.25 0 1.125 1.125 0 012.25 0z" />
+          </svg>
+        </button>
+        <button (click)="toggleMenu()" class="text-gray-600 text-2xl focus:outline-none">☰</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div *ngIf="isMenuOpen" class="md:hidden px-4 pb-4 space-y-2">
+    <a routerLink="/" class="block py-2 text-gray-600 hover:text-blue-600">Home</a>
+    <a routerLink="/about" class="block py-2 text-gray-600 hover:text-blue-600">About</a>
+    <a routerLink="/contact" class="block py-2 text-gray-600 hover:text-blue-600">Contact</a>
+    <div class="mt-2 flex space-x-2">
+      <input type="text" class="border-2 border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-600" placeholder="Search">
+      <button class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Search</button>
+    </div>
+  </div>
+</nav>

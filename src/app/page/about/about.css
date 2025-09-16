@@ -1,0 +1,12 @@
+     /* Custom CSS for the fade-in effect */
+        .fade-in-on-scroll {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 1s ease-out, transform 1s ease-out;
+        }
+        
+        /* This class will be applied by a user-initiated event like hover, or can be triggered by a parent state */
+        .visible {
+            opacity: 1;
+            transform: translateY(0);
+        }

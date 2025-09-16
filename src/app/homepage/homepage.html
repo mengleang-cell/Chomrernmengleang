@@ -1,0 +1,92 @@
+
+
+ <section class="max-w-screen-xl mx-auto py-16 px-4">
+  <div class="mx-auto">
+    <img src="https://club.jollymax.com/wp-content/uploads/2025/04/tmb-top-tournament-mlbb.webp" alt="" class="w-full">
+   
+    <!-- https://nikearprod.vtexassets.com/assets/vtex.file-manager-graphql/images/c61bf42d-b036-400c-8538-ed1c72e125e9___5e3dddc8690d43aac9920f01b23e470a.jpg -->
+</div>
+  <h2 class="text-3xl font-bold text-center text-gray-800 my-12">Collector Skin</h2>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8">
+    <div *ngFor="let product of products" 
+      class="bg-white rounded-xl shadow-md hover:shadow-xl overflow-hidden relative group transition-all">
+
+      <!-- Wishlist Button -->
+      <button 
+        class="absolute top-3 right-3 w-9 h-9 rounded-full bg-white shadow flex items-center justify-center text-gray-500 hover:text-red-500 transition"
+        >
+        <i class="fa-regular fa-heart"></i>
+      </button>
+
+      <!-- Product Image -->
+      <div class="flex items-center justify-center p-6 bg-gray-50">
+        <img src="{{product.imageUrl}}" alt="{{product.name}}" class="h-44 object-contain ">
+      </div>
+
+      <!-- Price & Discount -->
+      <div class="px-4 pb-4">
+        <div class="flex items-center gap-2">
+          <span *ngIf="product.oldPrice" class="text-gray-400 line-through text-sm">${{product.oldPrice}}</span>
+          <span *ngIf="product.discount" class="text-red-500 text-sm font-semibold">-{{product.discount}}%</span>
+          <span class="text-lg font-bold text-red-600">${{product.price}}</span>
+        </div>
+
+        <!-- Product Name -->
+        <h3 class="mt-2 text-gray-700 font-medium line-clamp-1">{{product.name}}</h3>
+
+        <!-- Buy Button -->
+        <button 
+          class="mt-4 w-full py-2 bg-blue-600 text-white rounded-lg font-semibold hover:scale-105 transition-transform"
+          (click)="onAdd(product)">
+         BuyNow
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+ <section class="max-w-screen-xl mx-auto pt-10 px-4">
+  <h2 class="text-3xl font-bold text-center text-gray-800">Sigma Skin</h2>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8">
+    <div *ngFor="let product of apiProducts" 
+      class="bg-white rounded-xl shadow-md hover:shadow-xl overflow-hidden relative group transition-all">
+
+      <!-- Wishlist Button -->
+      <button 
+        class="absolute top-3 right-3 w-9 h-9 rounded-full bg-white shadow flex items-center justify-center text-gray-500 hover:text-red-500 transition"
+        >
+        <i class="fa-regular fa-heart"></i>
+      </button>
+
+      <!-- Product Image -->
+      <div class="flex items-center justify-center p-6 bg-gray-50">
+        <img src="{{product.imageUrl}}" alt="{{product.name}}" class="h-44 object-contain ">
+      </div>
+
+      <!-- Price & Discount -->
+      <div class="px-4 pb-4">
+        <div class="flex items-center gap-2">
+          <span *ngIf="product.oldPrice" class="text-gray-400 line-through text-sm">${{product.oldPrice}}</span>
+          <span *ngIf="product.discount" class="text-red-500 text-sm font-semibold">-{{product.discount}}%</span>
+          <span class="text-lg font-bold text-red-600">${{product.price}}</span>
+        </div>
+
+        <!-- Product Name -->
+        <h3 class="mt-2 text-gray-700 font-medium line-clamp-1">{{product.name}}</h3>
+
+        <!-- Buy Button -->
+        <button 
+          class="mt-4 w-full py-2 bg-blue-600 text-white rounded-lg font-semibold hover:scale-105 transition-transform"
+          (click)="onAdd(product)">
+         BuyNow
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
